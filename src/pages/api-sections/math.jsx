@@ -3,7 +3,7 @@ export const MathOpsAPIs = () => {
         <>
             <div id="basic-math" className="content-box">
                 <h1 className="orange-accent-underline">Math Ops</h1>
-                <p>Neurex exposes some math functions being used internally</p>
+                <p>Neurex exposes some math functions being used internally. They are all under the <code>math</code> namespace.</p>
 
                 <h2 id="element-wise-mul"><b><code>element_wise_mul(flat_arr_1: Number[], flat_arr_2: Number[])</code></b></h2>
                 <p>Takes two 1D arrays having same length and perform element-wise multiplication.</p>
@@ -34,11 +34,11 @@ export const MathOpsAPIs = () => {
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const { element_wise_mul } = require('neurex');
+const { math } = require('neurex');
 
 const a = [1, 2, 3, 4, 5];
 const b = [6, 7, 8, 9, 10];
-const output = element_wise_mul(a, b);
+const output = math.element_wise_mul(a, b);
 
 console.log(output); // [ 6, 14, 24, 36, 50 ]
 `}
@@ -74,12 +74,12 @@ console.log(output); // [ 6, 14, 24, 36, 50 ]
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const { element_wise_sub } = require('neurex');
+const { math } = require('neurex');
 
 const a = [0.98, -0.23, 0.34, 0.32, -0.39];
 const b = [-0.84, 0.37, 0.33, 0.19, 0.10];
 
-const output = element_wise_sub(a, b);
+const output = math.element_wise_sub(a, b);
 
 console.log(output); // Float32Array(5) [1.82, -0.60, 0.00, 0.12, -0.49]
 `}
@@ -120,13 +120,13 @@ console.log(output); // Float32Array(5) [1.82, -0.60, 0.00, 0.12, -0.49]
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const { scaleDiff } = require('neurex');
+const { math } = require('neurex');
 
 const a = [0.98, -0.23, 0.34, 0.32, -0.39];
 const b = [-0.84, 0.37, 0.33, 0.19, 0.10];
 const c = [0.23, 0.2, -1.32, 0.24, -0.24];
 
-const output = scaleDiff(a, b, c);
+const output = math.scaleDiff(a, b, c);
 
 console.log(output); // Float32Array(5) [0.41, -0.11, -0.01, 0.03, 0.11]
 `}
@@ -157,10 +157,10 @@ console.log(output); // Float32Array(5) [0.41, -0.11, -0.01, 0.03, 0.11]
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const { relu } = require('neurex');
+const { math } = require('neurex');
 
 const a = [1, 2, 3, 4, 5];
-const output = relu(a);
+const output = math.relu(a);
 
 console.log(output);
 `}
@@ -191,10 +191,10 @@ console.log(output);
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const { sigmoid } = require('neurex');
+const { math } = require('neurex');
 
 const a = [1, 2, 3, 4, 5];
-const output = sigmoid(a);
+const output = math.sigmoid(a);
 
 console.log(output);
 `}
@@ -225,10 +225,10 @@ console.log(output);
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const { tanh } = require('neurex');
+const { math } = require('neurex');
 
 const a = [1, 2, 3, 4, 5];
-const output = tanh(a);
+const output = math.tanh(a);
 
 console.log(output);
 `}
@@ -259,10 +259,10 @@ console.log(output);
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const { softmax } = require('neurex');
+const { math } = require('neurex');
 
 const a = [1, 2, 3, 4, 5];
-const output = softmax(a);
+const output = math.softmax(a);
 
 console.log(output);
 `}
@@ -293,10 +293,10 @@ console.log(output);
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const { linear } = require('neurex');
+const { math } = require('neurex');
 
 const a = [1, 2, 3, 4, 5];
-const output = linear(a);
+const output = math.linear(a);
 
 console.log(output);
 `}

@@ -2,7 +2,7 @@
 
 export const LayersAPI = () => {
     return (
-        <div id="layers" className="sub-sections">
+        <div id="layers">
             <h2><code>Layers</code></h2>
             <p>
                 The <code>Layers</code> class contains collections of layer types that can be added to <code>sequentialBuild()</code> method.

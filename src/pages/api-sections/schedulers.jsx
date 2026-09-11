@@ -10,6 +10,9 @@ export const Schedulers = () => {
             <p>
                 Some built in learning rate schedulers are <code>stepDecay()</code>, <code>exponentialDecay()</code>, <code>cosineAnnealing()</code>, and <code>reduceOnPlateau()</code>. These learning rate schedulers can be plugged to the <code>configure()</code> method. Each has different purpose and effects on training behavior.
             </p>
+            <p>
+                All learning rate schedulers are under the <code>schedulers</code> namespace
+            </p>
             <br />
             <br />
 
@@ -48,15 +51,14 @@ export const Schedulers = () => {
             <pre>
                 <code className="language-js" style={{ backgroundColor: '#000000' }}>
 {`
-const { Neurex, stepDecay  } = require('neurex');
+const { Neurex, schedulers } = require('neurex');
 
 (() => {
 
     const nrx = new Neurex();
 
     nrx.configure({
-        lr_scheduler: stepDecay()
-        /* other configs */
+        lr_scheduler: schedulers.stepDecay()
     })
 
 })();
@@ -99,15 +101,14 @@ const { Neurex, stepDecay  } = require('neurex');
             <pre>
                 <code className="language-js" style={{ backgroundColor: '#000000' }}>
 {`
-const { Neurex, exponentialDecay  } = require('neurex');
+const { Neurex, schedulers } = require('neurex');
 
 (() => {
 
     const nrx = new Neurex();
 
     nrx.configure({
-        lr_scheduler: exponentialDecay()
-        /* other configs */
+        lr_scheduler: schedulers.exponentialDecay()
     })
 
 })();
@@ -150,15 +151,14 @@ const { Neurex, exponentialDecay  } = require('neurex');
             <pre>
                 <code className="language-js" style={{ backgroundColor: '#000000' }}>
 {`
-const { Neurex, cosineAnnealing } = require('neurex');
+const { Neurex, schedulers } = require('neurex');
 
 (() => {
 
     const nrx = new Neurex();
 
     nrx.configure({
-        lr_scheduler: cosineAnnealing()
-        /* other configs */
+        lr_scheduler: schedulers.cosineAnnealing()
     })
 
 })();
@@ -205,15 +205,14 @@ const { Neurex, cosineAnnealing } = require('neurex');
             <pre>
                 <code className="language-js" style={{ backgroundColor: '#000000' }}>
 {`
-const { Neurex, cosineAnnealing } = require('neurex');
+const { Neurex, schedulers } = require('neurex');
 
 (() => {
 
     const nrx = new Neurex();
 
     nrx.configure({
-        lr_scheduler: reduceOnPlateau({factor: 0.2, patience: 20, minLR: 0.00000001})
-        /* other configs */
+        lr_scheduler: schedulers.reduceOnPlateau({factor: 0.2, patience: 20, minLR: 0.00000001})
     })
 
 })();

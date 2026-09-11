@@ -1,8 +1,10 @@
 export const EvaluatorAPIs = () => {
     return (
         <>
-            <div id="regressionmetrics" className="sub-sections">
-                <h1 className="orange-accent-underline">Evaluation Metrics</h1>
+            <h1 className="orange-accent-underline">Evaluation Metrics</h1>
+            <p>Model evaluation metrics are quantitative measures used to assess how well a machine learning model performs and generalizes to new data. Evaluation modules are under ther <code>metrics</code> namespace.</p>
+            <br/>
+            <div id="regressionmetrics" className="sub-sections">    
                 <h2><code>RegressionMetrics(predictions: Number[][], actuals: Number[][])</code></h2>
                 <p>Computes evaluation metrics for regression tasks given test features and labels.</p>
                 <p>Parameters:</p>
@@ -32,7 +34,9 @@ export const EvaluatorAPIs = () => {
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-RegressionMetrics(preds, labels);
+const { metrics } = require('neurex');
+
+metrics.RegressionMetrics(preds, labels);
 `}
                     </code>
                 </pre>
@@ -78,8 +82,10 @@ RegressionMetrics(preds, labels);
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
+const { metrics } = require('neurex');
+
 const classes = ["class_1", "class_2"];
-ClassificationMetrics(preds, labels, "binary", classes);
+metrics.ClassificationMetrics(preds, labels, "binary", classes);
 `}
                     </code>
                 </pre>

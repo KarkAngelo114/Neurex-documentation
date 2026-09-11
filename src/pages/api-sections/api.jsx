@@ -1,3 +1,4 @@
+import { ClassesAndNamespaces } from "./classes-and-namespaces";
 
 export const API = () => {
     return (
@@ -20,7 +21,30 @@ import { Neurex, Layers } from 'neurex';
                 </code>
             </pre>
 
-            <div id="neurex" className="sub-sections">
+            <p>If you prefer clean imports rather than individual module imports, you can bind all module export object to a variable in <code>CommonJS</code> or create a single module namespace in <code>ES module</code> setups.</p>
+
+            <pre>
+                <code className="language-js" style={{backgroundColor: '#000000'}}>
+{`
+// CommonJS
+const nrx = require('neurex');
+
+const model = new nrx.Neurex();
+const layer = new nrx.Layers();
+
+// ES
+import * as nrx from 'neurex';
+
+const model = new nrx.Neurex();
+const layer = new nrx.Layers();
+
+`}
+                </code>
+            </pre>
+
+            <ClassesAndNamespaces/>
+
+            <div id="neurex">
                 <h1 className="orange-accent-underline">Core classes</h1>
                 <h2><code>Neurex</code></h2>
                 <p>The <code>Neurex</code> class is the core class of the library. This is where the training loop, layer registry, saving/loading models, configuration, and inferencing function lives.</p>
@@ -124,13 +148,6 @@ import { Neurex, Layers } from 'neurex';
                                 </td>
                             </tr>
                             <tr style={{borderBottom: '1px solid #e0e0e0'}}>
-                                <td style={{padding: '8px 12px'}}><code>clip_norm_value</code></td>
-                                <td style={{padding: '8px 12px'}}><code>number</code></td>
-                                <td style={{padding: '8px 12px'}}>
-                                    A clip norm value is a maximum threshold limit used in machine learning to prevent exploding gradients by scaling down oversized gradient vectors. Default is <code>1.0</code>
-                                </td>
-                            </tr>
-                            <tr style={{borderBottom: '1px solid #e0e0e0'}}>
                                 <td style={{padding: '8px 12px'}}><code>onFloat32Module</code></td>
                                 <td style={{padding: '8px 12px'}}><code>boolean</code></td>
                                 <td style={{padding: '8px 12px'}}>
@@ -149,26 +166,51 @@ import { Neurex, Layers } from 'neurex';
                                     </ul>
                                 </td>
                             </tr>
+                            <tr style={{borderBottom: '1px solid #e0e0e0'}}>
+                                <td style={{padding: '8px 12px'}}><code>visualizerPlugins</code></td>
+                                <td style={{padding: '8px 12px'}}><code>Function[]</code></td>
+                                <td style={{padding: '8px 12px'}}>
+                                    Accepts an array of functions used to plug visualizer plugins
+                                </td>
+                            </tr>
+                            <tr style={{borderBottom: '1px solid #e0e0e0'}}>
+                                <td style={{padding: '8px 12px'}}><code>gradient_normalizers</code></td>
+                                <td style={{padding: '8px 12px'}}><code>Function[]</code></td>
+                                <td style={{padding: '8px 12px'}}>
+                                    Accepts an array of functions used to plug gradient normalizer plugins
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
+// (Note: most of these options are just optional. This is to show the full option object only)
 nrx.configure({
-    optimizer: Adam(), // use built-in optimizers or plug your own optimizer function here!
-    lr_scheduler: stepDecay() // use built-in scheduler or plug your own!
-    learning_rate:0.0001, // learning rate value
+    optimizer: optimizers.Adam(), // use built-in optimizers or plug your own optimizer function here!
+    lr_scheduler: schedulers.stepDecay() // use built-in scheduler or plug your own!
+    learning_rate: 0.0001, // learning rate value
     checkpoint_per_epoch: 10, // if set, it saved the model every N epoch.
     mode: "cpu", // "gpu" or "auto"
-    clip_norm_value: 5.0, // value to clip gradients
     onFloat32Module: true, // if set to true, it won't use its native bindings and rather use the JS implementation fallback
 
     // config to use Neurex auto-switch optimizer feature
     onChange_optimizer: {
-        optimizer: SGD(), // optimizer to use (use the built-in or plug your own)
+        optimizer: optimizers.SGD(), // optimizer to use (use the built-in or plug your own)
         targetEpoch: 50 // when it reach the specific target epoch, it will swap the optimizer with the one you set in this config
-    }
+    },
+
+    visualizerPlugins: [ // visualizer plugins
+        modelVisualizer(),
+        lossVisualizer(),
+        lossLandscapeVisualizer()
+    ],
+
+    // gradient normalizers
+    gradient_normalizers: [
+        gradientNormalizers.clipGradient()
+    ]
 });
 `}
                     </code>

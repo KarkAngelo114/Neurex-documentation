@@ -27,6 +27,7 @@ import { MathOpsAPIs } from "./api-sections/math";
 import { PreprocessorAPIs } from "./api-sections/preprocessors";
 import { EvaluatorAPIs } from "./api-sections/evaluator-apis";
 import { Annotator } from "./api-sections/annotator";
+import { GradientNorms } from "./api-sections/gradient-normalizer";
 
 
 export const Javascript_Node = () => {
@@ -99,7 +100,8 @@ export const Javascript_Node = () => {
                                 <p><a href = "#installation" onClick={() => setIsOpen(false)}>Installation guide</a></p>
                                 <p><a href = "#getting-started" onClick={() => setIsOpen(false)}>Getting Started</a></p>
                                 <p><a href = "#APIs" onClick={() => setIsOpen(false)}>APIs</a></p>
-                                <div style={{marginLeft:'10px'}}>
+                                <p><a href = "#classes-and-namespaces" onClick={() => setIsOpen(false)}>Classes and Namespaces</a></p>
+                                <div>
                                     <p><b>Core</b></p>
                                     <div style={{marginLeft:'20px'}}>
                                         <p><a href="#neurex" onClick={() => setIsOpen(false)}><code>Neurex</code></a></p>
@@ -144,14 +146,14 @@ export const Javascript_Node = () => {
                                     <p><b>Data Handling</b></p>
                                     <div style={{marginLeft:'20px'}}>
                                         <p><a href="#csvdatahandler" onClick={() => setIsOpen(false)}><code>CsvDataHandler</code></a></p>
-                                        <p><a href="#minmaxscaler" onClick={() => setIsOpen(false)}><code>MinMaxScaler</code></a></p>
-                                        <p><a href="#load_images_from_directory" onClick={() => setIsOpen(false)}><code>load_images_from_directory</code></a></p>
-                                        <p><a href="#load_single_image" onClick={() => setIsOpen(false)}><code>load_single_image</code></a></p>
-                                        <p><a href="#load_multiple_images" onClick={() => setIsOpen(false)}><code>load_multiple_images</code></a></p>
+                                        <p><a href="#minmaxscaler" onClick={() => setIsOpen(false)}><code>MinMaxScaler</code></a></p>                                
                                     </div>
                                     
                                     <p><b>Preprocessing</b></p>
                                     <div style={{marginLeft:'20px'}}>
+                                        <p><a href="#load_images_from_directory" onClick={() => setIsOpen(false)}><code>load_images_from_directory</code></a></p>
+                                        <p><a href="#load_single_image" onClick={() => setIsOpen(false)}><code>load_single_image</code></a></p>
+                                        <p><a href="#load_multiple_images" onClick={() => setIsOpen(false)}><code>load_multiple_images</code></a></p>
                                         <p><a href="#split_dataset" onClick={() => setIsOpen(false)}><code>split_dataset</code></a></p>
                                         <p><a href="#onehotencoded" onClick={() => setIsOpen(false)}><code>OneHotEncoded</code></a></p>
                                         <p><a href="#integerlabeling" onClick={() => setIsOpen(false)}><code>IntegerLabeling</code></a></p>
@@ -186,6 +188,11 @@ export const Javascript_Node = () => {
                                         <p><a href="#exponential-decay" onClick={() => setIsOpen(false)}><code>exponentialDecay</code></a></p>
                                         <p><a href="#cosine-annealing" onClick={() => setIsOpen(false)}><code>cosineAnnealing</code></a></p>
                                         <p><a href="#reduce-on-plateau" onClick={() => setIsOpen(false)}><code>reduceOnPlateau</code></a></p>
+                                    </div>
+
+                                    <p><b>Gradient Normalizers</b></p>
+                                    <div style={{marginLeft:'10px'}}>
+                                        <p><a href="#clip-gradient" onClick={() => setIsOpen(false)}><code>clipGradient</code></a></p>
                                     </div>
                                     
                                     <p><b>Evaluation metrics</b></p>
@@ -257,7 +264,8 @@ export const Javascript_Node = () => {
                         <p><a href = "#installation">Installation guide</a></p>
                         <p><a href = "#getting-started">Getting Started</a></p>
                         <p><a href = "#APIs">APIs</a></p>
-                        <div style={{marginLeft:'10px'}}>
+                        <p><a href = "#classes-and-namespaces">Classes and Namespaces</a></p>
+                        <div>
                             <p><b>Core</b></p>
                             <div style={{marginLeft:'10px'}}>
                                 <p><a href="#neurex"><code>Neurex</code></a></p>
@@ -303,13 +311,13 @@ export const Javascript_Node = () => {
                             <div style={{marginLeft:'10px'}}>
                                 <p><a href="#csvdatahandler"><code>CsvDataHandler</code></a></p>
                                 <p><a href="#minmaxscaler"><code>MinMaxScaler</code></a></p>
-                                <p><a href="#load_images_from_directory"><code>load_images_from_directory</code></a></p>
-                                <p><a href="#load_single_image"><code>load_single_image</code></a></p>
-                                <p><a href="#load_multiple_images"><code>load_multiple_images</code></a></p>
                             </div>
                             
                             <p><b>Preprocessing</b></p>
                             <div style={{marginLeft:'10px'}}>
+                                <p><a href="#load_images_from_directory"><code>load_images_from_directory</code></a></p>
+                                <p><a href="#load_single_image"><code>load_single_image</code></a></p>
+                                <p><a href="#load_multiple_images"><code>load_multiple_images</code></a></p>
                                 <p><a href="#split_dataset"><code>split_dataset</code></a></p>
                                 <p><a href="#onehotencoded"><code>OneHotEncoded</code></a></p>
                                 <p><a href="#integerlabeling"><code>IntegerLabeling</code></a></p>
@@ -344,6 +352,11 @@ export const Javascript_Node = () => {
                                 <p><a href="#exponential-decay"><code>exponentialDecay</code></a></p>
                                 <p><a href="#cosine-annealing"><code>cosineAnnealing</code></a></p>
                                 <p><a href="#reduce-on-plateau"><code>reduceOnPlateau</code></a></p>
+                            </div>
+
+                            <p><b>Gradient Normalizers</b></p>
+                            <div style={{marginLeft:'10px'}}>
+                                <p><a href="#clip-gradient"><code>clipGradient</code></a></p>
                             </div>
                             
                             <p><b>Evaluation metrics</b></p>
@@ -384,6 +397,8 @@ export const Javascript_Node = () => {
                     <Optimizers/>
 
                     <Schedulers/>
+
+                    <GradientNorms/>
 
                     <EvaluatorAPIs/>
 

@@ -5,6 +5,7 @@ export const Optimizers = () => {
         <div id = "optimizers" className="content-box">
             <h1 className="orange-accent-underline">Optimizers</h1>
             <p>In deep learning, optimizers are algorithms that modify a neural network's parameters during training in order to reduce the model's prediction errors, which are measured by a loss function. Based on the gradients (partial derivatives) of the loss with respect to those weights, they decide how the model's weights are updated. Neural networks depend on iterative modifications to increase accuracy, so they couldn't learn efficiently without optimizers.</p>
+            <p>Optimizers are under the <code>optimizers</code> namespace. </p>
 
             <p className="function_name" id = "Adam"><b><code>Adam(beta1: Number, beta2: Number, epsilon: Number)</code></b></p>
             <p>Is a popular algorithm used to train deep learning models. Note: tweaking this can heavily skew training behavior. </p>
@@ -46,14 +47,14 @@ export const Optimizers = () => {
             <pre>
                 <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const { Neurex, Layers, Adam } = require('neurex');
+const { Neurex, optimizers } = require('neurex');
 
 (async () => {
 
     const nrx = new Neurex();
 
     nrx.configure({
-        optimizer: Adam()
+        optimizer: optimizers.Adam()
     });
 
 })(); 
@@ -86,14 +87,14 @@ const { Neurex, Layers, Adam } = require('neurex');
             <pre>
                 <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const { Neurex, Layers, SGD } = require('neurex');
+const { Neurex, optimizers } = require('neurex');
 
 (async () => {
 
     const nrx = new Neurex();
 
     nrx.configure({
-        optimizer: SGD()
+        optimizer: optimizers.SGD()
     });
 
 })(); 
@@ -134,14 +135,14 @@ const { Neurex, Layers, SGD } = require('neurex');
             <pre>
                 <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const { Neurex, Layers, RMSprop } = require('neurex');
+const { Neurex, optimizers } = require('neurex');
 
 (async () => {
 
     const nrx = new Neurex();
 
     nrx.configure({
-        optimizer: RMSprop()
+        optimizer: optimizers.RMSprop()
     });
 
 })(); 
