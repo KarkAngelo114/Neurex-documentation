@@ -11,13 +11,16 @@ import ProbabilityChart from "../../custom-components/chart/chart";
 import { SideDrawer } from "../../custom-components/side-drawer";
 import { usePost } from "../../scripts/http";
 import { ToastContainer, toast } from 'react-toastify';
-import { Runtime } from 'neurex-runtime';
+import { Encode, Runtime } from 'neurex-runtime';
 import {Dropdown, DropdownOption} from '../../custom-components/dropdown';
 
 
 
 export const Demo_3 = () => {
     const navigate = useNavigate();
+    let nrxRef = useRef(null);
+    let word2ID = useRef(null);
+    let maxSequence = useRef(null);
     const [text, setText] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [res, setRes] = useState({
@@ -25,23 +28,44 @@ export const Demo_3 = () => {
         score: 0.0
     });
 
-    const submitText = async () => {
-        setIsLoading(true);
-        const {StatusCode, data, message} = await usePost('/api/neurex/classify-text', {text:text});
+    useEffect(() => {
+        (async () => {
+            const res = await fetch('/spam-detector.json');
+            const model = await res.json();
+            
+            nrxRef.current = new Runtime();
+            await nrxRef.current.loadSavedModel(model);
 
-        if (StatusCode != 200) {
-            toast.error(message);
-            setIsLoading(false);
-            return;
+            word2ID.current = nrxRef.current.get_miscellaneous_data().vocab;
+            maxSequence.current = nrxRef.current.get_miscellaneous_data().sequence_length;
+
+        })();
+    }, []);
+
+
+    const submitText = async () => {
+        setRes({
+            classification: "",
+            score: 0.0
+        });
+        setIsLoading(true);
+
+        const TokenArray = Encode(text, word2ID.current, maxSequence.current);
+
+        const pred = await nrxRef.current.predict([TokenArray]);
+
+        const formatted = Array.from(pred[0])[0];
+        
+        const data = {
+            classification: formatted > 0.5 ? "[SPAM]":"[HAM]",
+            score: formatted.toFixed(6)
         }
 
         setTimeout(() => {
             setIsLoading(false);
             setRes(data);
         }, 1500);
-        
-        
-        
+
     }
 
     return (

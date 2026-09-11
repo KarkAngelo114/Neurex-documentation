@@ -11,21 +11,33 @@ import ProbabilityChart from "../../custom-components/chart/chart";
 import { SideDrawer } from "../../custom-components/side-drawer";
 import { usePost } from "../../scripts/http";
 import { ToastContainer, toast } from 'react-toastify';
-import { Runtime } from 'neurex-runtime';
 import {Dropdown, DropdownOption} from '../../custom-components/dropdown';
+import { Runtime } from "neurex-runtime";
 
 export const Demo_2 = () => {
     const navigate = useNavigate();
+    const nrxRef = useRef(null);
     const [isLoading, setIsloading] = useState(false);
     const [predicted_class, set_predicted_class] = useState("No predicted class yet");
     const [probability_scores, set_array_of_probability_scores] = useState([]);
     const [score, setScore] = useState(0);
+
+    useEffect(() => {
+        (async () => {
+            const model = await (await fetch('./mnist.json')).json();
+
+            nrxRef.current = new Runtime();
+            await nrxRef.current.loadSavedModel(model);
+
+        })();
+    }, []);
 
     const sigCanvas = useRef({});
 
     const clear = () => sigCanvas.current.clear();
 
     const handleSubmit = async () => {
+        setIsloading(true);
         if (sigCanvas.current.isEmpty()) {
             alert("Please draw something first!");
             return;
@@ -47,35 +59,24 @@ export const Demo_2 = () => {
         const imageData = ctx.getImageData(0, 0, 28, 28);
         const data = imageData.data;
 
+        const grayscaleData = [];
         for (let i = 0; i < data.length; i += 4) {
-            const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-            data[i] = data[i + 1] = data[i + 2] = gray;
+            grayscaleData.push(data[i] / 255);
         }
 
-        ctx.putImageData(imageData, 0, 0);
-
-        const blob = await new Promise(resolve =>
-            smallCanvas.toBlob(resolve, "image/png")
-        );
-
-        const formData = new FormData();
-        formData.append("image_input", blob, "digit.png");
-        setIsloading(true);
+        
         try {
-            const { data, StatusCode } = await sendDrawnImage(formData);
+            const classes = ["Zero [0]", "One [1]", "Two [2]","Three [3]", "Four [4]", "Five [5]", "Six [6]", "Seven [7]", "Eight [8]", "Nine [9]"]
+            const pred = await nrxRef.current.predict([grayscaleData]);
+            const formattedArray = Array.from(pred[0]);
+            const maxVal = Math.max(...formattedArray);
+            const maxValIndex = formattedArray.indexOf(maxVal);
 
-            if (StatusCode !== 200) {
-                alert("Failed to send data");
-                setIsloading(false);
-                return;
-            }
-
-            set_predicted_class(data.predicted_class);
-            set_array_of_probability_scores(data.scores);
-            setScore(data.probability_score);
-            setTimeout(() => {
-                setIsloading(false);
-            }, 2000);
+            
+            set_predicted_class(classes[maxValIndex]);
+            set_array_of_probability_scores(formattedArray);
+            setScore(maxVal);
+            setIsloading(false);
             
             
 

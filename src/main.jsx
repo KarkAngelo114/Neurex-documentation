@@ -13,6 +13,7 @@ import './styles/api-page.css';
 import './styles/conversion.css';
 import './styles/snake.css';
 import './styles/car.css';
+import './styles/blog.css';
 import './styles/responsive.css';
 
 createRoot(document.getElementById('root')).render(

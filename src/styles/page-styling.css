@@ -39,7 +39,7 @@
 }
 
 .code-snippet-img {
-    width: 100%;
+    width: 50dvw;
 }
 
 
@@ -123,13 +123,12 @@
     width: 100%;
     height: auto;
     min-height: 450px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     padding: 10px;
 }
 
 .web-image {
     width: 100%;
-    filter: drop-shadow(8px 8px 10px rgba(0, 0, 0, 0.5));
+    filter: drop-shadow(8px 8px 10px #00000039);
 }
 
 .explore-more-btn {
@@ -137,7 +136,6 @@
     padding: 25px;
     background-color: white;
     cursor: pointer;
-    color: #010136;
     border: none;
     transition: all 0.3s ease-in-out;
     font-weight: bold;
@@ -145,8 +143,8 @@
 }
 
 .explore-more-btn:hover {
-    transform: scale(1.1);
-    background-color: #010136;
+    transform: scale(1.05);
+    background-color: #2e2e64;
     color: white;
 }
 
@@ -176,8 +174,4 @@
 .contributors-section {
     min-height: 250px;
     padding-top: 3%;
-}
-
-.footer-section {
-    padding: 30px;
 }

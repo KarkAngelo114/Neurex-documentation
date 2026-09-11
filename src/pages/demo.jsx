@@ -13,6 +13,7 @@ import { usePost } from "../scripts/http";
 import { ToastContainer, toast } from 'react-toastify';
 import { Runtime } from 'neurex-runtime';
 import {Dropdown, DropdownOption} from '../custom-components/dropdown';
+import { Footer } from "../custom-components/footer";
 
 export const Demo_Page = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -65,6 +66,10 @@ export const Demo_Page = () => {
                         <DropdownOption onHoverBackgroundColor="#e2e1e1" onHoverFontColor="black" action={() => navigate("/convert-to-json")}>
                             <p style={{fontSize:"0.9rem", fontWeight:600}}>Convert .nrx models to JSON</p>
                             <p style={{fontSize:"0.8rem", color:'gray'}}>Convert your <code>nrx</code> models for browser inferencing</p>
+                        </DropdownOption>
+                        <DropdownOption onHoverBackgroundColor="#e2e1e1" onHoverFontColor="black" action={() => navigate("/blogs")}>
+                            <p style={{fontSize:"0.9rem", fontWeight:600}}>Blogs</p>
+                            <p style={{fontSize:"0.8rem", color:'gray'}}>Explore latest discussions</p>
                         </DropdownOption>
                     </Dropdown>
                 </div>
@@ -161,12 +166,7 @@ export const Demo_Page = () => {
                 <button type = "button"className="explore-more-btn" onClick={() => navigate('/javascript-nodejs')}>Explore Tutorials</button>
             </section>
 
-            <section className="footer-section">
-                <hr/>
-                <footer>
-                    <p>Copyright &copy; {new Date().getFullYear()} Neurex. All rights reserved  </p>
-                </footer>
-            </section>
+            <Footer/>
 
         </>
 

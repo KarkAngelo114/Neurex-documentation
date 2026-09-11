@@ -10,4 +10,9 @@ export default defineConfig({
       exclude: ['/googlef9813abd757c1198.html']
     })
   ],
+  server: {
+    host: '0.0.0.0',
+    port: 5174,
+    strictPort: true
+  }
 });

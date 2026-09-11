@@ -6,6 +6,7 @@ import { NavigateTo } from "../scripts";
 import { useEffect, useState } from "react";
 import { SideDrawer } from "../custom-components/side-drawer";
 import { Dropdown, DropdownOption } from "../custom-components/dropdown";
+import { Footer } from "../custom-components/footer";
 
 
 export const Javascript_Browser = () => {
@@ -57,6 +58,11 @@ export const Javascript_Browser = () => {
                                 <p><a href = "#runtime-class" onClick={() => setIsOpen(false)}>The Runtime class</a></p>
                                 <p><a href = "#load-saved-model" onClick={() => setIsOpen(false)}>&nbsp;&nbsp;loadSavedModel()</a></p>
                                 <p><a href = "#predict" onClick={() => setIsOpen(false)}>&nbsp;&nbsp;predict()</a></p>
+                                <p><a href = "#get_miscellaneous_data" onClick={() => setIsOpen(false)}>&nbsp;&nbsp;get_miscellaneous_data()</a></p>
+                                <p><a href = "#preprocessor" onClick={() => setIsOpen(false)}>Preprocessor helper functions</a></p>
+                                <p><a href="#buildVocab" onClick={() => setIsOpen(false)}>&nbsp;&nbsp;<code>buildVocab()</code></a></p>
+                                <p><a href="#buildWord2Id" onClick={() => setIsOpen(false)}>&nbsp;&nbsp;<code>buildWord2Id()</code></a></p>
+                                <p><a href="#Encode" onClick={() => setIsOpen(false)}>&nbsp;&nbsp;<code>Encode()</code></a></p>
                             </div>
                         </div>
                     </div>
@@ -86,6 +92,10 @@ export const Javascript_Browser = () => {
                             <p style={{fontSize:"0.9rem", fontWeight:600}}>Convert .nrx models to JSON</p>
                             <p style={{fontSize:"0.8rem", color:'gray'}}>Convert your <code>nrx</code> models for browser inferencing</p>
                         </DropdownOption>
+                        <DropdownOption onHoverBackgroundColor="#e2e1e1" onHoverFontColor="black" action={() => navigate("/blogs")}>
+                            <p style={{fontSize:"0.9rem", fontWeight:600}}>Blogs</p>
+                            <p style={{fontSize:"0.8rem", color:'gray'}}>Explore latest discussions</p>
+                        </DropdownOption>
                     </Dropdown>
                 </div>
             </header>
@@ -108,6 +118,11 @@ export const Javascript_Browser = () => {
                         <p><a href = "#runtime-class">The <code>Runtime</code> class</a></p>
                         <p><a href = "#load-saved-model">&nbsp;&nbsp;<code>loadSavedModel()</code></a></p>
                         <p><a href = "#predict">&nbsp;&nbsp;<code>predict()</code></a></p>
+                        <p><a href="#get_miscellaneous_data">&nbsp;&nbsp;<code>get_miscellaneous_data()</code></a></p>
+                        <p><a href = "#preprocessor">Preprocessor helper functions</a></p>
+                        <p><a href="#buildVocab">&nbsp;&nbsp;<code>buildVocab()</code></a></p>
+                        <p><a href="#buildWord2Id">&nbsp;&nbsp;<code>buildWord2Id()</code></a></p>
+                        <p><a href="#Encode">&nbsp;&nbsp;<code>Encode()</code></a></p>
                     </aside>
                 </div>
 
@@ -395,12 +410,219 @@ console.log(Array.from(result[0]));`}
                         </pre>
                     </div>
 
+                    <div id = "get_miscellaneous_data" className="content-box">
+                        <h2 className="orange-accent-underline"><code>get_miscellaneous_data()</code></h2>
+
+                        <p>
+                            A method under the <code>Runtime</code> class that allows you to retrieve other data saved along with model architecture data and parameters when saving a model after training.
+                        </p>
+
+                        <p>See <a href = "/javascript-nodejs#save_model"><b>saveModel()</b></a> for additional informatation</p>
+
+                        <h4>Returns</h4>
+                        <p><code>&lt;any&gt;</code> — Saved miscellaneous data upon model saving</p>
+
+                        <p><i>Note: Model should be fetched and loaded first, otherwise the method will return <code>null</code></i></p>
+
+                        <h4>Example</h4>
+                        <pre>
+                            <code className="language-js" style={{backgroundColor: '#000000'}}>
+{`const nrx = new NeurexRuntime.Runtime();
+
+const res = await fetch('./my-model.json');
+const modelData = await res.json(); // parse the JSON first
+
+await nrx.loadSavedModel(modelData); // then pass the parsed object
+
+const data = nrx.get_miscellaneous_data();
+
+`}
+                            </code>
+                        </pre>
+                    </div>
+
+                    <div id = "preprocessor">
+                        <h1 className="orange-accent-underline">Preprocessor helper functions</h1>
+                        <p>Preprocessor helper functions are exported functions by the library to help in preprocessing data. Some functions are inherently taken from the main library.</p>
+
+                        <p>
+                            Importing them depends on the project type your working on. If you're working on vanilla HTML/CSS/JS projects via CDNs, the functions are under the <code>NeurexRuntime</code> namespace
+                            while simply using <code>import {'{}'} from ...</code> or <code>const {'{}'} = require()</code> on some projects that are ES module or CommonJS.
+                        </p>
+                    </div>
+
+                    <div id = "buildVocab" className="content-box">
+                        <h2 className="orange-accent-underline"><code>buildVocab(corpus: string)</code></h2>
+
+                        <p>
+                            allows you to tokenized an entire corpus into tokens of words, symbols, numbers and removing duplicated words.
+                        </p>
+
+                        <h4>Parameters</h4>
+                        <table style={{width:'100%', borderCollapse:'collapse', marginBottom:'1rem'}}>
+                            <thead>
+                                <tr style={{borderBottom:'2px solid #e0e0e0', textAlign:'left'}}>
+                                    <th style={{padding:'8px 12px'}}>Name</th>
+                                    <th style={{padding:'8px 12px'}}>Type</th>
+                                    <th style={{padding:'8px 12px'}}>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style={{borderBottom:'1px solid #e0e0e0'}}>
+                                    <td style={{padding:'8px 12px'}}><code>corpus</code></td>
+                                    <td style={{padding:'8px 12px'}}><code>String</code></td>
+                                    <td style={{padding:'8px 12px'}}>
+                                        an array of sentences or large corpus
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Returns</h4>
+                        <p>
+                            <code>Array&lt;String&gt;</code> — an array of tokenized words
+                        </p>
+
+                        <p>Example Usage:</p>
+                        <pre>
+                            <code className="language-js" style={{backgroundColor: '#000000'}}>
+{`// CDN / vanilla JS
+const vocab = NeurexRuntime.buildVocab(corpus);
+
+// NPM / ES module import
+import { buildVocab } from 'neurex-runtime';
+
+const vocab = buildVocab(corpus);`}
+                            </code>
+                        </pre>
+                    </div>
+
+                    <div id = "buildWord2Id" className="content-box">
+                        <h2 className="orange-accent-underline"><code>buildWord2Id(vocab: string[])</code></h2>
+
+                        <p>
+                           This function assign unique token IDs to tokenized words. These token IDs will be use to <code>Encode</code> input tokenized words.
+                        </p>
+
+                        <h4>Parameters</h4>
+                        <table style={{width:'100%', borderCollapse:'collapse', marginBottom:'1rem'}}>
+                            <thead>
+                                <tr style={{borderBottom:'2px solid #e0e0e0', textAlign:'left'}}>
+                                    <th style={{padding:'8px 12px'}}>Name</th>
+                                    <th style={{padding:'8px 12px'}}>Type</th>
+                                    <th style={{padding:'8px 12px'}}>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style={{borderBottom:'1px solid #e0e0e0'}}>
+                                    <td style={{padding:'8px 12px'}}><code>vocab</code></td>
+                                    <td style={{padding:'8px 12px'}}><code>String[]</code></td>
+                                    <td style={{padding:'8px 12px'}}>
+                                        tokenized words
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Returns</h4>
+                        <p>
+                            <code>&lt;Object&gt;</code> — an object containing key value pairs. Each key (words) has corresponding value (token ID)
+                        </p>
+
+                        <p>Example Usage:</p>
+                        <pre>
+                            <code className="language-js" style={{backgroundColor: '#000000'}}>
+{`// CDN / vanilla JS
+const vocab = NeurexRuntime.buildVocab(corpus);
+const word2id = NeurexRuntime.buildWord2Id(vocab);
+
+// NPM / ES module import
+import { buildVocab, buildWord2Id} from 'neurex-runtime';
+
+const vocab = buildVocab(corpus);
+const word2id = buildWord2Id(vocab);
+`}
+                            </code>
+                        </pre>
+                    </div>
+
+                    <div id = "Encode" className="content-box">
+                        <h2 className="orange-accent-underline"><code>Encode(sentence: String, buildWord2Id_output: Object, max_length: Number)</code></h2>
+
+                        <p>
+                           This function tokenize a sentence and assign token IDs returning an array of token IDs.
+                        </p>
+
+                        <h4>Parameters</h4>
+                        <div style={{overflowX:'auto'}}>
+                            <table style={{width:'100%', borderCollapse:'collapse', marginBottom:'1rem'}}>
+                            <thead>
+                                <tr style={{borderBottom:'2px solid #e0e0e0', textAlign:'left'}}>
+                                    <th style={{padding:'8px 12px'}}>Name</th>
+                                    <th style={{padding:'8px 12px'}}>Type</th>
+                                    <th style={{padding:'8px 12px'}}>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style={{borderBottom:'1px solid #e0e0e0'}}>
+                                    <td style={{padding:'8px 12px'}}><code>sentence</code></td>
+                                    <td style={{padding:'8px 12px'}}><code>String</code></td>
+                                    <td style={{padding:'8px 12px'}}>
+                                        input sentence or prompt
+                                    </td>
+                                </tr>
+                                <tr style={{borderBottom:'1px solid #e0e0e0'}}>
+                                    <td style={{padding:'8px 12px'}}><code>buildWord2Id_output</code></td>
+                                    <td style={{padding:'8px 12px'}}><code>Object</code></td>
+                                    <td style={{padding:'8px 12px'}}>
+                                       the output after calling <code>buildWord2Id()</code> function. This key-value object will be use to encode the input sentence and assign corresponding token IDs based on the words in <code>buildWord2Id_output</code>
+                                    </td>
+                                </tr>
+                                <tr style={{borderBottom:'1px solid #e0e0e0'}}>
+                                    <td style={{padding:'8px 12px'}}><code>max_length</code></td>
+                                    <td style={{padding:'8px 12px'}}><code>Number</code></td>
+                                    <td style={{padding:'8px 12px'}}>
+                                       an array of token IDs to be use for token embeddings in the embedding layer 
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        </div>
+                        
+
+                        <h4>Returns</h4>
+                        <p>
+                            <code>Array&lt;{'Number'}&gt;</code> — an array of token IDs to be use for token embeddings in the embedding layer
+                        </p>
+
+                        <p>Example Usage:</p>
+                        <pre>
+                            <code className="language-js" style={{backgroundColor: '#000000'}}>
+{`// CDN / vanilla JS
+const vocab = NeurexRuntime.buildVocab(corpus);
+const word2id = NeurexRuntime.buildWord2Id(vocab);
+const token_array = NeurexRuntime.Encode("Hello world", word2id, 10);
+
+// NPM / ES module import
+import { buildVocab, buildWord2Id, Encode} from 'neurex-runtime';
+
+const vocab = buildVocab(corpus);
+const word2id = buildWord2Id(vocab);
+const token_array = Encode("Hello world", word2id, 10);
+`}
+                            </code>
+                        </pre>
+                    </div>
+
+
                 </div>
 
                 <div className="bottom-btn-container">
                     <button className="scrollTop-btn" onClick={scrollTop}><FontAwesomeIcon icon={faChevronUp}/></button>
                 </div>
             </section>
+
+            <Footer/>
         </>
     );
 }

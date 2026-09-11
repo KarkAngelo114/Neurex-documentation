@@ -3,7 +3,7 @@ import { globals } from "./globals";
 /**
  * 
  * @param {String} endpoint - endpoint path (ex: /api/v1/endpoint). No need to include the URL.
- * @returns 
+ * @returns {{StatusCode: number, data: any}}
  */
 export const useGet = async (endpoint) => {
     try {
@@ -28,7 +28,11 @@ export const useGet = async (endpoint) => {
         }
     }
     catch (error) {
-        console.error(error);
+        return {
+            StatusCode: 500,
+            data: null,
+        }
+
     }
 }
 
@@ -36,7 +40,7 @@ export const useGet = async (endpoint) => {
  * 
  * @param {String} endpoint - endpoint path (ex: /api/v1/endpoint). No need to include the URL. 
  * @param {Object} payload - set the payload to be stringified
- * @returns 
+ * @returns {{StatusCode: number, data: any, message: string}}
  */
 export const usePost = async (endpoint, payload) => {
     try {
@@ -74,7 +78,7 @@ export const usePost = async (endpoint, payload) => {
  * 
  * @param {String} endpoint - endpoint path (ex: /api/v1/endpoint). No need to include the URL. 
  * @param {Object} formData - form data
- * @returns 
+ * @returns {{StatusCode: number, data: any, message: string}}
  */
 export const usePostForm = async (endpoint, formData) => {
     try {
@@ -108,6 +112,7 @@ export const usePostForm = async (endpoint, formData) => {
 /**
  * @param {String} endpoint - endpoint path (ex: /api/v1/logout)
  * @param {Object} [payload=null] - (optional) if there's a payload to be sent
+ * @returns {{StatusCode: number, data: any, message: string}}
  */
 export const useDelete = async (endpoint, payload = null) => {
     try {
@@ -145,6 +150,12 @@ export const useDelete = async (endpoint, payload = null) => {
 }
 
 
+/**
+ * 
+ * @param {string} endpoint 
+ * @param {object} payload 
+ * @returns {{StatusCode: number, data: any, message: string}}
+ */
 export const usePut = async (endpoint, payload = null) => {
     try {
         const options = {

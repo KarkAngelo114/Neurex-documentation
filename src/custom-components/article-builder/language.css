@@ -1,0 +1,43 @@
+.hljs {
+  background: #000000;
+  color: #47f3fc; /* base text color */
+  font-family: monospace;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal {
+  color: #3d9bf9;
+}
+
+.hljs-string {
+  font-family: monospace;
+  color: #f57f7f;
+}
+
+.hljs-number {
+    font-family: monospace;
+    color: white;
+}
+.hljs-comment {
+  font-family: monospace;
+  color: #09ff32;
+}
+
+.hljs-title.function_,
+.hljs-title.class_ {
+  font-weight: normal;
+  font-family: monospace;
+  color: #ffd65a;
+}
+
+.hljs-built_in {
+  color: #ffcd4e;
+  font-weight: 600;
+  font-family: monospace;
+}
+
+.hljs-variable.language_ {
+  color: #3d9bf9;
+  font-family: monospace;
+}

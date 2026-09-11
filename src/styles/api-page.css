@@ -105,11 +105,8 @@ a:hover {
   color: #09ff32;
 }
 
+.hljs-title.function_,
 .hljs-title.class_ {
-  color: #00e5d5;
-}
-
-.hljs-title.function_ {
   color: #ffd65a;
 }
 
@@ -162,4 +159,19 @@ a:hover {
   background-color: #7474fc4b;
   height: auto;
   margin-top: 20px;
+}
+
+.api-param-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.function_name {
+  font-size: 1.0rem;
+  margin-top: 5%;
+}
+
+.demo-image {
+  width: 100%;
 }

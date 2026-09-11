@@ -8,6 +8,7 @@ import { SideDrawer } from "../custom-components/side-drawer";
 import { motion } from "framer-motion";
 import { Parallax } from '../custom-components/parallaxBG';
 import {Dropdown, DropdownOption} from '../custom-components/dropdown';
+import { Footer } from "../custom-components/footer";
 
 export const Convert = () => {
 
@@ -49,41 +50,86 @@ export const Convert = () => {
         try {
             const arrayBuffer = await file.arrayBuffer();
 
-            const headerDecoder = new TextDecoder("utf-8");
-            const headerBytes = arrayBuffer.slice(0, 4);
-            const header = headerDecoder.decode(headerBytes);
+            // -----------------------------
+            // Header
+            // -----------------------------
+            const decoder = new TextDecoder();
 
-            if (header !== "NRX3") {
-                alert("Invalid file type: Missing NRX3 header signature.");
+            const header = decoder.decode(arrayBuffer.slice(0, 4));
+
+            if (header !== "NRX4") {
+                alert("Invalid NRX4 model.");
                 return;
             }
 
-            const versionView = new DataView(arrayBuffer, 4, 1);
-            const version = versionView.getUint8(0);
+            const version = new DataView(arrayBuffer, 4, 1).getUint8(0);
 
-            if (version !== 3) {
-                alert(`Unsupported NRX version format: ${version}`);
+            if (version !== 4) {
+                alert(`Unsupported NRX version: ${version}`);
                 return;
             }
 
-            const compressedData = arrayBuffer.slice(5);
+            // -----------------------------
+            // Metadata length
+            // -----------------------------
+            const metaLength = new DataView(arrayBuffer, 5, 4).getUint32(0, true);
 
-            const decompressionStream = new DecompressionStream("deflate");
-            const responseStream = new Response(compressedData).body.pipeThrough(decompressionStream);
+            const metaStart = 9;
 
-            const decompressedResponse = new Response(responseStream);
-            const jsonText = await decompressedResponse.text();
+            const metaCompressed = arrayBuffer.slice(metaStart, metaStart + metaLength);
 
-            console.log(jsonText);
+            const tensorCompressed = arrayBuffer.slice(metaStart + metaLength);
 
-            // 7. Parse string into your model configuration object
-            const modelJSON = JSON.parse(jsonText);
+            // -----------------------------
+            // Inflate metadata
+            // -----------------------------
+            const inflateMeta = new DecompressionStream("deflate");
+
+            const metaStream =new Response(metaCompressed).body.pipeThrough(inflateMeta);
+
+            const metaText = await new Response(metaStream).text();
+
+            const metadata = JSON.parse(metaText);
+
+            // -----------------------------
+            // Inflate tensor block
+            // -----------------------------
+            const inflateTensor = new DecompressionStream("deflate");
+
+            const tensorStream = new Response(tensorCompressed).body.pipeThrough(inflateTensor);
+
+            const tensorBuffer = await new Response(tensorStream).arrayBuffer();
+
+            let offset = 0;
+
+            const weights = metadata.weightLengths.map(length => {
+
+                const tensor = Array.from(new Float32Array(tensorBuffer, offset, length));
+
+                offset += length * Float32Array.BYTES_PER_ELEMENT;
+
+                return tensor;
+            });
+
+            const biases = metadata.biasLengths.map(length => {
+
+                const tensor = Array.from(new Float32Array(tensorBuffer, offset, length));
+
+                offset += length * Float32Array.BYTES_PER_ELEMENT;
+
+                return tensor;
+            });
+
+            const modelJSON = {...metadata, weights, biases};
+
+            delete modelJSON.weightLengths;
+            delete modelJSON.biasLengths;
 
             triggerJsonDownload(modelJSON, file.name.replace(".nrx", ".json"));
 
-        } catch (error) {
-            console.error("Conversion error:", error);
-            alert("Failed to convert .nrx file. Check if the file is corrupted.");
+        } catch (err) {
+            console.error(err);
+            alert("Failed to convert NRX model.");
         }
     };
 
@@ -128,16 +174,20 @@ export const Convert = () => {
                         fg={scrolly > 120 ?"black": "white"}
                         isClicked={isDropdownClicked}
                         action={() => setIsDropDownClicked(!isDropdownClicked)}
-                        component_label={<p className="current-highlighted animated-orange-underline">Tools <FontAwesomeIcon icon={faChevronUp} style={{
+                        component_label={<p className="current-highlighted animated-orange-underline">More <FontAwesomeIcon icon={faChevronUp} style={{
                             transform: isDropdownClicked ? 'rotate(180deg)' : 'rotate(0deg)',
                             transition: 'transform 0.3s ease'
-                            }}/></p>}
+                        }}/></p>}
                         dropdownWidth="250"
                         textAlign={'left'}
                     >
                         <DropdownOption onHoverBackgroundColor="#e2e1e1" onHoverFontColor="black" action={() => navigate("/convert-to-json")}>
                             <p style={{fontSize:"0.9rem", fontWeight:600}}>Convert .nrx models to JSON</p>
                             <p style={{fontSize:"0.8rem", color:'gray'}}>Convert your <code>nrx</code> models for browser inferencing</p>
+                        </DropdownOption>
+                        <DropdownOption onHoverBackgroundColor="#e2e1e1" onHoverFontColor="black" action={() => navigate("/blogs")}>
+                            <p style={{fontSize:"0.9rem", fontWeight:600}}>Blogs</p>
+                            <p style={{fontSize:"0.8rem", color:'gray'}}>Explore latest discussions</p>
                         </DropdownOption>
                     </Dropdown>
                 </div>
@@ -178,12 +228,7 @@ export const Convert = () => {
                 <button type = "button"className="explore-more-btn" onClick={() => navigate('/javascript-nodejs')}>Explore Tutorials</button>
             </section>
 
-            <section className="footer-section">
-                <hr/>
-                <footer>
-                    <p>Copyright &copy; {new Date().getFullYear()} Neurex. All rights reserved  </p>
-                </footer>
-            </section>
+            <Footer/>
         </>
     );
 }

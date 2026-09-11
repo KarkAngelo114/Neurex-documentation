@@ -23,6 +23,17 @@ export const Demo_1 = () => {
     const [pred_class, setClasss] = useState('No predicted class');
     const [spoofPercent, setSpoofPercent] = useState(0.0);
     const [genuinePercent, setGenuinedPercent] = useState(0.0);
+    const nrxRef = useRef(null);
+
+    useEffect(() => {
+        (async () => {
+            const model = await (await fetch('./faceIO.json')).json();
+
+            nrxRef.current = new Runtime();
+
+            await nrxRef.current.loadSavedModel(model);
+        })();
+    }, []);
 
     const videoContraints = {
         facingMode: 'user'
@@ -44,30 +55,46 @@ export const Demo_1 = () => {
             setIsLoading(true);
 
             const imageSrc = webcamRef.current.getScreenshot({
-                width: 1280,
-                height: 720
+                width: 224,
+                height: 224
             });
 
             if (!imageSrc) {
                 throw new Error("Failed to capture image");
             }
 
-            const blob = await fetch(imageSrc).then(res => res.blob());
+            const image = new Image();
+            image.src = imageSrc;
+            await new Promise((resolve, reject) => {
+                image.onload = resolve;
+                image.onerror = reject;
+            });
 
-            const formData = new FormData();
-            formData.append("image_input", blob, "image_input.jpg");
+            const canvas = document.createElement('canvas');
+            canvas.width = 224;
+            canvas.height = 224;
+            const context = canvas.getContext('2d', { willReadFrequently: true });
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
 
-            const {StatusCode, data} = await sendCapture(formData);
-
-            if (StatusCode != 200) {
-                throw new Error('An error orccured');
+            const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+            const imageInput = [];
+            for (let index = 0; index < data.length; index += 4) {
+                imageInput.push(data[index] / 255);
+                imageInput.push(data[index + 1] / 255);
+                imageInput.push(data[index + 2] / 255);
             }
 
-            setConfidenceScore(data.confidence_score || 0)
-            setClasss(data.predicted_class);
+            const pred = Array.from((await nrxRef.current.predict([imageInput]))[0]); // get the first output: [ float32Array(1) [...]]
+
+            const confidenceScore = pred[0].toFixed(6);
+            const predicted_class = confidenceScore > 0.5 ? "Genuine" : "Spoofed"
+
+
+            setConfidenceScore(confidenceScore || 0)
+            setClasss(predicted_class);
             
-            let genuine_percent = (data.confidence_score || 0) * 100;
-            let spoof_percent = (1 - (data.confidence_score || 0)) * 100;
+            let genuine_percent = (confidenceScore || 0) * 100;
+            let spoof_percent = (1 - (confidenceScore || 0)) * 100;
 
             setGenuinedPercent(genuine_percent);
             setSpoofPercent(spoof_percent);

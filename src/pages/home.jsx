@@ -8,11 +8,12 @@ import { SideDrawer } from "../custom-components/side-drawer";
 import { motion } from "framer-motion";
 import { Parallax } from '../custom-components/parallaxBG';
 import {Dropdown, DropdownOption} from '../custom-components/dropdown';
+import { Footer } from "../custom-components/footer";
 
 
 export const Home = () => {
     const navigate = useNavigate();
-    const iconStyle = { color: "#ff9d00", fontSize: "1.5rem", marginBottom: "1rem", padding:'20px', background:"#f7d27599", borderRadius:"1000px"};
+    const iconStyle = { color: "#ff9d00", fontSize: "1.0rem", marginBottom: "1rem", padding:'20px', background:"#f7d2755d", borderRadius:"50%"};
 
     const [version, setVersion] = useState(null);
     const [isOpen, setIsOpen] = useState(false);
@@ -31,7 +32,6 @@ export const Home = () => {
         Get_Contributors();
         const handleScroll = () => setScrollY(window.scrollY);
         document.addEventListener('scroll', handleScroll);
-        
         return () => document.removeEventListener('scroll', handleScroll);
     },[]);
 
@@ -100,12 +100,16 @@ export const Home = () => {
                             <p style={{fontSize:"0.9rem", fontWeight:600}}>Convert .nrx models to JSON</p>
                             <p style={{fontSize:"0.8rem", color:'gray'}}>Convert your <code>nrx</code> models for browser inferencing</p>
                         </DropdownOption>
+                        <DropdownOption onHoverBackgroundColor="#e2e1e1" onHoverFontColor="black" action={() => navigate("/blogs")}>
+                            <p style={{fontSize:"0.9rem", fontWeight:600}}>Blogs</p>
+                            <p style={{fontSize:"0.8rem", color:'gray'}}>Explore latest discussions</p>
+                        </DropdownOption>
                     </Dropdown>
                 </div>
             </header>
 
             <Parallax image={"ANN.png"}>
-                <div className="hero-section-transparent-background" style={{paddingTop:"10%", color:'white'}}>
+                <div className="hero-section-transparent-background" style={{paddingTop:"2%", color:'white', height: '100dvh'}}>
                     <div className="container">
                         <div className="hero-section-title-container">
                             <h1><span className="solar-flare-gradient-text hero-section-title">NeurexJS</span> is a deep learning library for NodeJS</h1>
@@ -174,38 +178,68 @@ export const Home = () => {
                     <h1><span className="solar-flare-gradient-text">Why use NeurexJS</span></h1>
                 </div>
                 <div className="box-container-2">
-                    <div className="reason-box">
-                        <div style={{backgroundColor:'#e8e8e8', padding:'5px', top:0, position:'relative', fontWeight:'bold'}}>
-                            <p>Modular</p>
+                    <motion.div
+                        initial={{ opacity: 0, y: 40 }} 
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{duration: 0.6, delay: 0.5,ease: "easeOut"}} 
+                        viewport={{ once: false, amount: 0.2 }}
+                    >
+                        <div className="reason-box">
+                            <div style={{backgroundColor:'#e8e8e8', padding:'5px', top:0, position:'relative', fontWeight:'bold'}}>
+                                <p>Modular</p>
+                            </div>
+                            <div style={{padding:'10px'}}>
+                                <p>Neurex implementation is modular to allow easy extendability</p>
+                            </div>
                         </div>
-                        <div style={{padding:'10px'}}>
-                            <p>Neurex implementation is modular to allow easy extendability</p>
+                    </motion.div>
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 40 }} 
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{duration: 0.6, delay: 0.6,ease: "easeOut"}} 
+                        viewport={{ once: false, amount: 0.2 }}
+                    >
+                        <div className="reason-box">
+                            <div style={{backgroundColor:'#ebe9e9', padding:'5px', top:0, position:'relative', fontWeight:'bold'}}>
+                                <p>Simple to use</p>
+                            </div>
+                            <div style={{padding:'10px'}}>
+                                <p>Has intuitive APIs you can use. No need to understand internal workings.</p>
+                            </div>
                         </div>
-                    </div>
-                    <div className="reason-box">
-                        <div style={{backgroundColor:'#ebe9e9', padding:'5px', top:0, position:'relative', fontWeight:'bold'}}>
-                            <p>Simple to use</p>
+                    </motion.div>
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 40 }} 
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{duration: 0.6, delay: 0.7,ease: "easeOut"}} 
+                        viewport={{ once: false, amount: 0.2 }}
+                    >
+                        <div className="reason-box">
+                            <div style={{backgroundColor:'#ebe9e9', padding:'5px', top:0, position:'relative', fontWeight:'bold'}}>
+                                <p>Educational</p>
+                            </div>
+                            <div style={{padding:'10px'}}>
+                                <p>Good for experimenting or learning how to build Neural networks</p>
+                            </div>
                         </div>
-                        <div style={{padding:'10px'}}>
-                            <p>Has intuitive APIs you can use. No need to understand internal workings.</p>
+                    </motion.div>
+                    <motion.div
+                        initial={{ opacity: 0, y: 40 }} 
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{duration: 0.6, delay: 0.8,ease: "easeOut"}} 
+                        viewport={{ once: false, amount: 0.2 }}
+                    >
+                        <div className="reason-box">
+                            <div style={{backgroundColor:'#ebe9e9', padding:'5px', top:0, position:'relative', fontWeight:'bold'}}>
+                                <p>Production-ready</p>
+                            </div>
+                            <div style={{padding:'10px'}}>
+                                <p>Stable for production use and easy model loading and inferencing</p>
+                            </div>
                         </div>
-                    </div>
-                    <div className="reason-box">
-                        <div style={{backgroundColor:'#ebe9e9', padding:'5px', top:0, position:'relative', fontWeight:'bold'}}>
-                            <p>Educational</p>
-                        </div>
-                        <div style={{padding:'10px'}}>
-                            <p>Good for experimenting or learning how to build Neural networks</p>
-                        </div>
-                    </div>
-                    <div className="reason-box">
-                        <div style={{backgroundColor:'#ebe9e9', padding:'5px', top:0, position:'relative', fontWeight:'bold'}}>
-                            <p>Production-ready</p>
-                        </div>
-                        <div style={{padding:'10px'}}>
-                            <p>Stable for production use and easy model loading and inferencing</p>
-                        </div>
-                    </div>
+                    </motion.div>
                 </div>
             </section>
 
@@ -257,13 +291,8 @@ export const Home = () => {
                     ))}
                 </div>
             </section>
-
-            <section className="footer-section">
-                <hr/>
-                <footer>
-                    <p>Copyright &copy; {new Date().getFullYear()} Neurex. All rights reserved  </p>
-                </footer>
-            </section>
+            
+            <Footer/>
         </>
     );
 };

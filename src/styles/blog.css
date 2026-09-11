@@ -1,0 +1,64 @@
+.blog-list-container {
+    padding: 20px;
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 550px; /* to create an illusion the list only take 3/4 of the screen width */
+}
+
+.article-list-div {
+    padding: 10px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 10px;
+    box-shadow: 0 4px 6px #0000001a;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    border-radius: 10px;
+}
+
+.article-list-div:hover {
+    background: #f7f6f6;
+}
+
+.article-div-container {
+    width: 100%;
+    max-height: 350px;
+}
+
+.thumbnail {
+    width: 100%;
+}
+
+.top-header{
+    padding: 2px 5px 2px 30px;
+    background: #f4eff7;
+}
+
+.article-main-container {
+    width: 100%;
+    height: auto;
+    display: grid;
+    place-items: center;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+}
+
+.meta {
+    width: 50%;
+    height: auto;
+    text-align: left;
+    margin-top: 5%;
+}
+
+.title-head {
+    font-size: 3rem;
+}
+
+.thumbnail-container {
+    width: 100%;
+    max-height: 350px;
+}
