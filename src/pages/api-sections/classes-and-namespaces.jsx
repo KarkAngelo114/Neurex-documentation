@@ -97,6 +97,30 @@ export const ClassesAndNamespaces = () => {
                                 These are exposed math functions that Neurex uses.
                             </td>
                         </tr>
+                        <tr style={{borderBottom:'1px solid #e0e0e0'}}>
+                            <td style={{padding:'8px 12px'}}><code>datasets</code></td>
+                            <td style={{padding:'8px 12px'}}>
+                                Provides ready to use datasets for training
+                            </td>
+                        </tr>
+                        <tr style={{borderBottom:'1px solid #e0e0e0'}}>
+                            <td style={{padding:'8px 12px'}}><code>tensors</code></td>
+                            <td style={{padding:'8px 12px'}}>
+                                Tensor manipulation function
+                            </td>
+                        </tr>
+                        <tr style={{borderBottom:'1px solid #e0e0e0'}}>
+                            <td style={{padding:'8px 12px'}}><code>backend</code></td>
+                            <td style={{padding:'8px 12px'}}>
+                                Global shared state setter
+                            </td>
+                        </tr>
+                        <tr style={{borderBottom:'1px solid #e0e0e0'}}>
+                            <td style={{padding:'8px 12px'}}><code>devices</code></td>
+                            <td style={{padding:'8px 12px'}}>
+                                Device look up for detecting available compute device
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>

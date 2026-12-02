@@ -337,7 +337,7 @@ layer.reshape([1, 1, 784, 12])
                 </code>
             </pre>
 
-            <p className="function_name" id = "simple-attention"><b><code>simpleAttention(useBias: boolean)</code></b></p>
+            <p className="function_name" id = "simple-attention"><b><code>simpleAttention(useCausalMasking: boolean, useBias: boolean)</code></b></p>
             <p>The <code>simpleAttention</code> is the implementation of an attention layer in its simpliest and basic form. This layer creates a single-head Scaled Dot-Product Self-Attention layer inspired/based on the attention mechanism introduced by <a style = {{color: "orangered", cursor:'pointer'}} href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017).</a></p>
             <p>Parameters:</p>
             <div style={{overflowX: 'auto'}}>
@@ -350,6 +350,11 @@ layer.reshape([1, 1, 784, 12])
                         </tr>
                     </thead>
                     <tbody>
+                        <tr style={{borderBottom: '1px solid #e0e0e0'}}>
+                            <td style={{padding: '8px 12px'}}><code>useCausalMasking</code></td>
+                            <td style={{padding: '8px 12px'}}><code>boolean</code></td>
+                            <td style={{padding: '8px 12px'}}>A boolean indicating whether to apply a causal mask to prevent tokens from attending to future tokens . Default is <code>false</code></td>
+                        </tr>
                         <tr style={{borderBottom: '1px solid #e0e0e0'}}>
                             <td style={{padding: '8px 12px'}}><code>useBias</code></td>
                             <td style={{padding: '8px 12px'}}><code>boolean</code></td>
@@ -366,7 +371,7 @@ layer.simpleAttention()
                 </code>
             </pre>
 
-            <p className="function_name" id = "multi-head-attention"><b><code>multiHeadAttention(numHeads: number, useBias: boolean)</code></b></p>
+            <p className="function_name" id = "multi-head-attention"><b><code>multiHeadAttention(numHeads: number, useCausalMasking: boolean, useBias: boolean)</code></b></p>
             <p>The <code>multiHeadAttention</code> is the advance and improved variant of the existing <code>simpleAttention</code>. It splits Query, Key, and Value projections into multiple independent attention heads.</p>
             <p>Parameters:</p>
             <div style={{overflowX: 'auto'}}>
@@ -385,6 +390,11 @@ layer.simpleAttention()
                             <td style={{padding: '8px 12px'}}>Total number of attention heads. Default is <code>8</code>.</td>
                         </tr>
                         <tr style={{borderBottom: '1px solid #e0e0e0'}}>
+                            <td style={{padding: '8px 12px'}}><code>useCausalMasking</code></td>
+                            <td style={{padding: '8px 12px'}}><code>boolean</code></td>
+                            <td style={{padding: '8px 12px'}}>A boolean indicating whether to apply a causal mask to prevent tokens from attending to future tokens . Default is <code>false</code></td>
+                        </tr>
+                        <tr style={{borderBottom: '1px solid #e0e0e0'}}>
                             <td style={{padding: '8px 12px'}}><code>useBias</code></td>
                             <td style={{padding: '8px 12px'}}><code>boolean</code></td>
                             <td style={{padding: '8px 12px'}}>Dictates whether linear projections for Q, K, and V initialize and apply additive bias parameters. Default is <code>true</code></td>
@@ -395,7 +405,7 @@ layer.simpleAttention()
             <pre>
                 <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-layer.multiHeadAttention(5, false)
+layer.multiHeadAttention(5, true)
 `}
                 </code>
             </pre>
@@ -425,6 +435,42 @@ layer.multiHeadAttention(5, false)
                 <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
 layer.layerNorm(1e-5)
+`}
+                </code>
+            </pre>
+
+            <p className="function_name" id = "residual-start"><b><code>residualStart()</code></b></p>
+            <p>The <code>residualStart</code> allows you to start the residual connection. It will cache the input to be use by the <code>residualEnd</code>.</p>
+            <pre>
+                <code className="language-js" style={{backgroundColor: '#000000'}}>
+{`
+model.sequentialBuild([
+    ...
+    layer.connectedLayer(28),
+    layer.residualStart(), // cache the incoming input whose size is 28
+    layer.connectedLayer(58),
+    layer.connectedLayer(28),
+    layer.residualEnd(),
+    ...
+]);
+`}
+                </code>
+            </pre>
+
+            <p className="function_name" id = "residual-end"><b><code>residualEnd()</code></b></p>
+            <p>The <code>residualEnd</code> marks the end of the residual connection. It will add the cached input set by the <code>residualStart</code> with the output projected by earlier layers. Error will occur if the residual connection hasn't been started yet.</p>
+            <pre>
+                <code className="language-js" style={{backgroundColor: '#000000'}}>
+{`
+model.sequentialBuild([
+    ...
+    layer.connectedLayer(28),
+    layer.residualStart(),
+    layer.connectedLayer(58),
+    layer.connectedLayer(28), // the output size before residual end must be the same size of what the residualStart cached
+    layer.residualEnd(), // performs the element-wise addition with the cached input and the output of the previous layer
+    ...
+]);
 `}
                 </code>
             </pre>

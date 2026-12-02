@@ -56,11 +56,14 @@ const layer = new nrx.Layers();
                 </pre>
                 <p>Within this class, there are core methods you can use such as:</p>
 
-                <p className="function_name" id = "load-saved-model"><b><code>loadSavedModel(modelName: string)</code></b></p>
+                <p className="function_name" id = "load-saved-model"><b><code>loadSavedModel(modelName: string, loadModelFunctionObject?: object)</code></b></p>
                 <p>Use <code>loadSavedModel()</code> to load your trained model. Ensure that the model and the script that uses the Neurex module is in the same root project directory. Models are typically in <code>.nrx</code> file format. Note: You cannot load any other file format of models here.</p>
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
-{`nrx.loadSavedModel('nrx-model.nrx');`}
+{`nrx.loadSavedModel('nrx-model.nrx', {
+    freezeWeights: true,
+    showLog: false
+});`}
                     </code>
                 </pre>
 
@@ -141,20 +144,6 @@ const layer = new nrx.Layers();
                                 </td>
                             </tr>
                             <tr style={{borderBottom: '1px solid #e0e0e0'}}>
-                                <td style={{padding: '8px 12px'}}><code>mode</code></td>
-                                <td style={{padding: '8px 12px'}}><code>string</code></td>
-                                <td style={{padding: '8px 12px'}}>
-                                    Set mode to <code>"cpu"</code>, <code>"gpu"</code> or <code>"auto"</code>. Default is <code>"cpu"</code>
-                                </td>
-                            </tr>
-                            <tr style={{borderBottom: '1px solid #e0e0e0'}}>
-                                <td style={{padding: '8px 12px'}}><code>onFloat32Module</code></td>
-                                <td style={{padding: '8px 12px'}}><code>boolean</code></td>
-                                <td style={{padding: '8px 12px'}}>
-                                    If set to <code>true</code>, it won't use the compiled binaries, but instead uses pure JS Ops internally to perform computations. Default is <code>false</code>.
-                                </td>
-                            </tr>
-                            <tr style={{borderBottom: '1px solid #e0e0e0'}}>
                                 <td style={{padding: '8px 12px'}}><code>onChange_optimizer</code></td>
                                 <td style={{padding: '8px 12px'}}><code>Object</code></td>
                                 <td style={{padding: '8px 12px'}}>
@@ -192,8 +181,6 @@ nrx.configure({
     lr_scheduler: schedulers.stepDecay() // use built-in scheduler or plug your own!
     learning_rate: 0.0001, // learning rate value
     checkpoint_per_epoch: 10, // if set, it saved the model every N epoch.
-    mode: "cpu", // "gpu" or "auto"
-    onFloat32Module: true, // if set to true, it won't use its native bindings and rather use the JS implementation fallback
 
     // config to use Neurex auto-switch optimizer feature
     onChange_optimizer: {
@@ -230,7 +217,7 @@ Kernels successfully compiled...`}
                 </div>
 
                 <p className="function_name" id = "sequential-build"><b><code>sequentialBuild(layer_data: object[])</code></b></p>
-                <p>An interface where you can add layers here sequentially</p>
+                <p>The <code>sequentialBuild</code> is the high level API that groups a linear stack of layers into a <code>Model.</code></p>
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
@@ -310,16 +297,16 @@ console.log(size); // 34
                     </code>
                 </pre>
 
-                <p className="function_name"  id = "get_task_type"><b><code>get_task_type()</code></b></p>
-                <p>Get the task type. Can be use to identify what model is trained on and what it is trained for.</p>
+                <p className="function_name"  id = "get-model-config"><b><code>get_model_config()</code></b></p>
+                <p>Returns model metadata and the sequential model.</p>
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
 nrx.loadSavedModel('Model.nrx');
 
-const task = nrx.get_task_type();
+const model = nrx.get_model_config();
 
-console.log(task); // regression | multi_class_classification | binary_classification
+console.log(model);
 `}
                     </code>
                 </pre>
@@ -510,7 +497,7 @@ const { Neurex } = require('neurex');
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const {predictions, activations, zs} = nrx.feedforward(new Float32Array(input));
+const {predictions, activations, zs} = model.feedforward(new Float32Array(input));
 `}
                     </code>
                 </pre>
@@ -557,7 +544,7 @@ const {predictions, activations, zs} = nrx.feedforward(new Float32Array(input));
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const {loss, outputLayerDelta} = nrx.getOutputLayerDelta(predictions, actuals, zs, "mse");
+const {loss, outputLayerDelta} = model.getOutputLayerDelta(predictions, actuals, zs, "mse");
 `}
                     </code>
                 </pre>
@@ -592,18 +579,15 @@ const {loss, outputLayerDelta} = nrx.getOutputLayerDelta(predictions, actuals, z
                         </tbody>
                     </table>
                 </div>
-                <p><b>Returns</b></p>
-                <p><code>accumulatedWeightGrads: Float32Array[]</code> - accumulated weights gradients</p>
-                <p><code>accumulatedBiasGrads: Float32Array[]</code> - accumulated bias gradients</p>
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-const {accumulatedWeightGrads, accumulatedBiasGrads} = nrx.backpropagation(activations, zs, outputLayerDelta);
+model.backpropagation(activations, zs, outputLayerDelta);
 `}
                     </code>
                 </pre>
 
-                <p className="function_name" id = "update-params"><b><code>updateParams(accumulatedWeightGrads: Float32Array[], accumulatedBiasGrads: Float32Array[], options: object)</code></b></p>
+                <p className="function_name" id = "update-params"><b><code>updateParams(options?: object)</code></b></p>
                 <p>Is the method to update the parameters of your model. Note: If you're writing your custom training loop and implementing mini-batch training, you showld call this method outside your batch loop.</p>
                 <div style={{overflowX: 'auto'}}>
                     <table className="api-param-table">
@@ -616,16 +600,6 @@ const {accumulatedWeightGrads, accumulatedBiasGrads} = nrx.backpropagation(activ
                         </thead>
                         <tbody>
                             <tr style={{borderBottom: '1px solid #e0e0e0'}}>
-                                <td style={{padding: '8px 12px'}}><code>accumulatedWeightGrads</code></td>
-                                <td style={{padding: '8px 12px'}}><code>Float32Array[]</code></td>
-                                <td style={{padding: '8px 12px'}}>the accumulated weight gradients returned by `backpropagation()`</td>
-                            </tr>
-                            <tr style={{borderBottom: '1px solid #e0e0e0'}}>
-                                <td style={{padding: '8px 12px'}}><code>accumulatedBiasGrads</code></td>
-                                <td style={{padding: '8px 12px'}}><code>Float32Array[]</code></td>
-                                <td style={{padding: '8px 12px'}}>the accumulated bias gradients returned by `backpropagation()`</td>
-                            </tr>
-                            <tr style={{borderBottom: '1px solid #e0e0e0'}}>
                                 <td style={{padding: '8px 12px'}}><code>options</code></td>
                                 <td style={{padding: '8px 12px'}}><code>object</code></td>
                                 <td style={{padding: '8px 12px'}}>
@@ -636,6 +610,7 @@ const {accumulatedWeightGrads, accumulatedBiasGrads} = nrx.backpropagation(activ
                                         <li>previousEpochLoss - the loss of the previous epoch</li>
                                         <li>current_epoch - current epoch training epoch</li>
                                         <li>trainingFeatureSize - training feature size.</li>
+                                        <li>learning_rate - learning rate value</li>
                                         <li>optimizer - If set, it by will use the optimizer you've set in this option rather on the <code>configure()</code></li>
                                     </ul>
                                 </td>
@@ -646,14 +621,25 @@ const {accumulatedWeightGrads, accumulatedBiasGrads} = nrx.backpropagation(activ
                 <pre>
                     <code className="language-js" style={{backgroundColor: '#000000'}}>
 {`
-nrx.updateParams(accumulatedWeightGrads, accumulatedBiasGrads, {
+model.updateParams({
     batchSize: 10,
     totalEpoch: 1000,
     previousEpochLoss: 0.003943903,
     current_epoch: 200,
     trainingFeatureSize: input[0].length,
-    optimizer: Adam()
+    optimizer: nrx.optimizers.Adam()
 });
+`}
+                    </code>
+                </pre>
+
+                <p className="function_name" id = "zero-grads"><b><code>zero_grads()</code></b></p>
+                <p>Resets gradient tesnors back to zeroes for the next accumulation cycle. Must be called after parameter updates to avoid continous gradient accumulation.</p>
+
+                <pre>
+                    <code className="language-js" style={{backgroundColor: '#000000'}}>
+{`
+model.zero_grads();
 `}
                     </code>
                 </pre>

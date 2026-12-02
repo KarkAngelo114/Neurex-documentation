@@ -13,7 +13,6 @@ import { LoadingDatasets } from "./api-sections/loading_datasets";
 import { BuildingNeuralNetwork } from "./api-sections/building_neural_networks";
 import { SaveAndLoad } from "./api-sections/saving-and-loading";
 import { ModelEvalFunc } from "./api-sections/model_evals";
-import { Annotation } from "./api-sections/annotation";
 import { TemplatedModel } from "./api-sections/templates";
 import { Optimizers } from "./api-sections/optimizers";
 import { CustomOptimizers } from "./api-sections/custom_optimizers";
@@ -26,7 +25,6 @@ import { DataHandlingAPIS } from "./api-sections/data-handling-api";
 import { MathOpsAPIs } from "./api-sections/math";
 import { PreprocessorAPIs } from "./api-sections/preprocessors";
 import { EvaluatorAPIs } from "./api-sections/evaluator-apis";
-import { Annotator } from "./api-sections/annotator";
 import { GradientNorms } from "./api-sections/gradient-normalizer";
 
 
@@ -68,6 +66,7 @@ export const Javascript_Node = () => {
             behavior:"smooth"
         });
     }
+    
     return (
         <>
             <header>
@@ -113,7 +112,7 @@ export const Javascript_Node = () => {
                                             <p><a href = "#model-summary" onClick={() => setIsOpen(false)}><code>nrx.modelSummary</code></a></p>
                                             <p><a href = "#get-tensor-shape" onClick={() => setIsOpen(false)}><code>nrx.getTensorShape</code></a></p>
                                             <p><a href = "#get-input-size" onClick={() => setIsOpen(false)}><code>nrx.getInputSize</code></a></p>
-                                            <p><a href = "#get_task_type" onClick={() => setIsOpen(false)}><code>nrx.get_task_type</code></a></p>
+                                            <p><a href = "#get-model-config"><code>nrx.get_model_config</code></a></p>
                                             <p><a href = "#get-miscellaneous-data" onClick={() => setIsOpen(false)}><code>nrx.get_miscellaneous_data</code></a></p>
                                             <p><a href = "#train" onClick={() => setIsOpen(false)}><code>nrx.train</code></a></p>
                                             <p><a href = "#predict" onClick={() => setIsOpen(false)}><code>nrx.predict</code></a></p>
@@ -125,6 +124,7 @@ export const Javascript_Node = () => {
                                             <p><a href = "#get-output-layer-delta" onClick={() => setIsOpen(false)}><code>nrx.getOutputLayerDelta</code></a></p>
                                             <p><a href = "#backpropagation" onClick={() => setIsOpen(false)}><code>nrx.backpropagation</code></a></p>
                                             <p><a href = "#update-params" onClick={() => setIsOpen(false)}><code>nrx.updateParams</code></a></p>
+                                            <p><a href = "#zero-grads" onClick={() => setIsOpen(false)}><code>nrx.zero_grads</code></a></p>
                                             <p><a href="#onnx-export" onClick={() => setIsOpen(false)}><code>nrx.export_to_ONNX</code></a></p>
                                         </div>
                                         <p><a href="#layers" onClick={() => setIsOpen(false)}><code>Layers</code></a></p>
@@ -140,6 +140,8 @@ export const Javascript_Node = () => {
                                             <p><a href = "#simple-attention" onClick={() => setIsOpen(false)}><code>layer.simpleAttention</code></a></p>
                                             <p><a href = "#multi-head-attention" onClick={() => setIsOpen(false)}><code>layer.multiHeadAttention</code></a></p>
                                             <p><a href = "#layer-norm" onClick={() => setIsOpen(false)}><code>layer.layerNorm</code></a></p>
+                                            <p><a href = "#residual-start" onClick={() => setIsOpen(false)}><code>layer.residualStart</code></a></p>
+                                            <p><a href = "#residual-end" onClick={() => setIsOpen(false)}><code>layer.residualEnd</code></a></p>
                                         </div>
                                     </div>
                                     
@@ -206,7 +208,6 @@ export const Javascript_Node = () => {
                                 <p><a href = "#building-a-neural-network" onClick={() => setIsOpen(false)}>Building a neural network</a></p>
                                 <p><a href = "#save-and-load-models" onClick={() => setIsOpen(false)}>Saving and loading models</a></p>
                                 <p><a href = "#model-evaluation" onClick={() => setIsOpen(false)}>Model evaluation</a></p>
-                                <p><a href = "#annotation" onClick={() => setIsOpen(false)}>Semi-automating annotation</a></p>
                                 <p><a href="#templates" onClick={() => setIsOpen(false)}>Templates</a></p>
                                 <p><a href="#custom-optimizers" onClick={() => setIsOpen(false)}>Creating custom optimizers</a></p>
                                 <p><a href="#custom-schedulers" onClick={() => setIsOpen(false)}>Custom Schedulers</a></p>
@@ -277,7 +278,7 @@ export const Javascript_Node = () => {
                                     <p><a href = "#model-summary"><code>nrx.modelSummary</code></a></p>
                                     <p><a href = "#get-tensor-shape"><code>nrx.getTensorShape</code></a></p>
                                     <p><a href = "#get-input-size"><code>nrx.getInputSize</code></a></p>
-                                    <p><a href = "#get_task_type"><code>nrx.get_task_type</code></a></p>
+                                    <p><a href = "#get-model-config"><code>nrx.get_model_config</code></a></p>
                                     <p><a href = "#get-miscellaneous-data"><code>nrx.get_miscellaneous_data</code></a></p>
                                     <p><a href = "#train"><code>nrx.train</code></a></p>
                                     <p><a href = "#predict"><code>nrx.predict</code></a></p>
@@ -289,6 +290,7 @@ export const Javascript_Node = () => {
                                     <p><a href = "#get-output-layer-delta"><code>nrx.getOutputLayerDelta</code></a></p>
                                     <p><a href = "#backpropagation"><code>nrx.backpropagation</code></a></p>
                                     <p><a href = "#update-params"><code>nrx.updateParams</code></a></p>
+                                    <p><a href = "#zero-grads"><code>nrx.zero_grads</code></a></p>
                                     <p><a href="#onnx-export"><code>nrx.export_to_ONNX</code></a></p>
                                 </div>
                                 <p><a href="#layers"><code>Layers</code></a></p>
@@ -304,6 +306,8 @@ export const Javascript_Node = () => {
                                     <p><a href = "#simple-attention"><code>layer.simpleAttention</code></a></p>
                                     <p><a href = "#multi-head-attention"><code>layer.multiHeadAttention</code></a></p>
                                     <p><a href = "#layer-norm"><code>layer.layerNorm</code></a></p>
+                                    <p><a href = "#residual-start"><code>layer.residualStart</code></a></p>
+                                    <p><a href = "#residual-start"><code>layer.residualEnd</code></a></p>
                                 </div>
                             </div>
                             
@@ -370,7 +374,6 @@ export const Javascript_Node = () => {
                         <p><a href = "#building-a-neural-network">Building a neural network</a></p>
                         <p><a href = "#save-and-load-models">Saving and loading models</a></p>
                         <p><a href = "#model-evaluation">Model evaluation</a></p>
-                        <p><a href = "#annotation">Semi-automating annotation</a></p>
                         <p><a href="#templates">Templates</a></p>
                         <p><a href="#custom-optimizers">Creating custom optimizers</a></p>
                         <p><a href="#custom-schedulers">Custom Schedulers</a></p>
@@ -409,8 +412,6 @@ export const Javascript_Node = () => {
                     <SaveAndLoad/>
 
                     <ModelEvalFunc/>
-
-                    <Annotation/>
 
                     <TemplatedModel/>
 
